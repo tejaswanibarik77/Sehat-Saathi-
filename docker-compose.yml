@@ -1,0 +1,13 @@
+services:
+  swasthya-saathi:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: swasthya-saathi-ai
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - VITE_APP_NAME=Swasthya Saathi AI
+    restart: unless-stopped

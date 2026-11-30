@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-system: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    --surface-canvas: #f5f7f6;
+    --surface-card: #ffffff;
+    --surface-subtle: #edf2ef;
+    --ink-primary: #14221d;
+    --ink-secondary: #43574f;
+    --accent-primary: #0d6e52;
+    --accent-primary-hover: #09543e;
+    --danger-primary: #b91c1c;
+    --danger-surface: #fef2f2;
+  }
+
+  html,
+  body {
+    font-family: var(--font-system);
+    background-color: var(--surface-canvas);
+    color: var(--ink-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.55;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+}
+
+/* Accessible focus ring for keyboard & switch navigation */
+.focus-ring:focus-visible {
+  outline: 3px solid #0d6e52;
+  outline-offset: 3px;
+}
+
+/* Smooth rounded card and 60px+ button baseline utilities */
+.health-card {
+  background-color: var(--surface-card);
+  border-radius: 24px;
+  border: 1px solid #dde6e1;
+  box-shadow: 0 2px 10px rgba(20, 34, 29, 0.04);
+}
+
+.health-btn {
+  min-height: 62px;
+  border-radius: 20px;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease, border-color 150ms ease;
+}
+
+.health-btn:active {
+  transform: scale(0.985);
+}
+
+@keyframes micRipple {
+  0% {
+    transform: scale(1);
+    opacity: 0.48;
+  }
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+.mic-ripple-ring {
+  animation: micRipple 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.mic-ripple-ring-delayed {
+  animation: micRipple 2.2s cubic-bezier(0.16, 1, 0.3, 1) 1.1s infinite;
+}
+
+.mic-ripple-fast {
+  animation: micRipple 1.25s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .health-btn,
+  .mic-ripple-ring,
+  .mic-ripple-ring-delayed,
+  .mic-ripple-fast,
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

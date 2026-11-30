@@ -1,0 +1,6 @@
+{
+  "name": "SehatSaathi — Voice Health Companion",
+  "description": "An accessible, multilingual voice-first healthcare guidance, medicine status, reminder, women's health, and emergency awareness companion.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": []
+}
